@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منوی کافه</title>
+    <link rel="stylesheet" href="font/Vazirmatn-Variable-font-face.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        coffee: {
+                            50: '#FDF8F6',
+                            100: '#F2E8E5',
+                            200: '#EAD7D1',
+                            300: '#E0C1B8',
+                            400: '#D4A494',
+                            500: '#BF8A6E',
+                            600: '#A56C4F',
+                            700: '#8A4F38',
+                            800: '#6D3A2A',
+                            900: '#4A231A',
+                            950: '#2A120C',
+                        },
+                        cream: {
+                            100: '#FFF8F0',
+                            200: '#FFEBD6',
+                            300: '#FFD9B8',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'steam': 'steam 2s ease-in-out infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        steam: {
+                            '0%, 100%': { opacity: '0.6', transform: 'translateY(0) scale(1)' },
+                            '50%': { opacity: '1', transform: 'translateY(-10px) scale(1.1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        [data-theme="light"] .nav-blur {
+            background: rgba(245, 232, 216, 0.85);
+            border-bottom: 1px solid rgba(138, 79, 56, 0.2);
+        }
+
+        [data-theme="light"] body {
+            --bg-primary: #F5E8D8;
+            --bg-secondary: #FFF8F0;
+            --text-primary: #4A231A;
+            --text-secondary: #6D3A2A;
+            --glass-bg: rgba(255, 248, 240, 0.5);
+            --glass-border: rgba(138, 79, 56, 0.3);
+        }
+
+        [data-theme="dark"] body {
+            --bg-primary: #1A0F0A;
+            --bg-secondary: #2A120C;
+            --text-primary: #F5E8D8;
+            --text-secondary: #EAD7D1;
+            --glass-bg: rgba(74, 35, 26, 0.6);
+            --glass-border: rgba(138, 79, 56, 0.4);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.5s ease, color 0.5s ease;
+            font-family: 'Vazirmatn', 'Tahoma', 'Arial', sans-serif;
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            transition: all 0.5s ease;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            transition: all 0.4s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .glass-btn {
+            background: rgba(161, 108, 79, 0.3);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(161, 108, 79, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .glass-btn:hover {
+            background: rgba(161, 108, 79, 0.5);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .glass-input:focus {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(161, 108, 79, 0.5);
+            outline: none;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #4A231A 0%, #8A4F38 50%, #BF8A6E 100%);
+            background-attachment: fixed;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .coffee-particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float-particle 15s infinite;
+        }
+
+        @keyframes float-particle {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        [data-theme="dark"] .text-gradient {
+            background: linear-gradient(135deg, #FFD9B8 0%, #F5E8D8 50%, #EAD7D1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+         .text-gradient01 {
+            background: linear-gradient(135deg, #FFD9B8 0%, #F5E8D8 50%, #EAD7D1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        [data-theme="light"] .text-gradient {
+            background: linear-gradient(135deg, #5D3A1A 0%, #8A4F38 50%, #6D3A2A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        [data-theme="light"] .hero-text {
+            color: #4A231A;
+            text-shadow: 0 2px 10px rgba(74, 35, 26, 0.2);
+        }
+
+        [data-theme="dark"] .hero-text {
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #ffffff;
+        }
+
+        [data-theme="light"] .nav-link:hover {
+            color: #4A231A;
+        }
+
+        .coffee-bean {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        .steam {
+            animation: steam 2s ease-in-out infinite;
+        }
+
+        @keyframes steam {
+            0%, 100% { opacity: 0.3; transform: translateY(0) scaleX(1); }
+            50% { opacity: 0.8; transform: translateY(-8px) scaleX(1.2); }
+        }
+
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(0);
+            animation: ripple 2s ease-out infinite;
+        }
+
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        .nav-blur {
+            background: rgba(26, 15, 10, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(138, 79, 56, 0.3);
+            z-index: 1000;
+        }
+
+        [data-theme="light"] .nav-blur {
+            background: rgba(245, 232, 216, 0.8);
+            border-bottom: 1px solid rgba(138, 79, 56, 0.2);
+        }
+
+        .theme-toggle {
+            background: rgba(161, 108, 79, 0.3);
+            border: 1px solid rgba(161, 108, 79, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(161, 108, 79, 0.5);
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        #hero-buttons { -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
+    </style>
+</head>
+<body>
+    <nav class="nav-blur fixed w-full z-50 top-0">
+        <div class="container mx-auto px-3 sm:px-4 py-3 sm:py-4 flex justify-between items-center">
+            <h1 class="text-lg sm:text-xl md:text-2xl font-bold text-gradient">☕ منوی کافه</h1>
+            <div class="flex items-center gap-2 sm:gap-4">
+                <button id="theme-toggle" onclick="Theme.toggle()" class="theme-toggle w-9 sm:w-10 h-9 sm:h-10 rounded-full flex items-center justify-center text-lg sm:text-xl cursor-pointer" aria-label="تغییر پوسته">
+                    🌙
+                </button>
+                <a href="notes.html" class="glass-btn flex items-center gap-1 sm:gap-2 px-3 sm:px-4 py-2 rounded-xl text-sm sm:text-base">
+                    <span>📝</span>
+                    <span id="notes-count">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-bg w-full relative">
+        <div class="coffee-particle" style="right: 10%; animation-delay: 0s;"></div>
+        <div class="coffee-particle" style="right: 20%; animation-delay: 2s;"></div>
+        <div class="coffee-particle" style="right: 30%; animation-delay: 4s;"></div>
+        <div class="coffee-particle" style="right: 40%; animation-delay: 1s;"></div>
+        <div class="coffee-particle" style="right: 50%; animation-delay: 3s;"></div>
+        <div class="coffee-particle" style="right: 60%; animation-delay: 5s;"></div>
+        <div class="coffee-particle" style="right: 70%; animation-delay: 1.5s;"></div>
+        <div class="coffee-particle" style="right: 80%; animation-delay: 3.5s;"></div>
+        <div class="coffee-particle" style="right: 90%; animation-delay: 2.5s;"></div>
+
+        <div class="relative z-10 w-full max-w-4xl mx-auto px-2 sm:px-4 text-center">
+            <div class="relative inline-block mb-3 sm:mb-4">
+                <span class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl coffee-bean block">☕</span>
+                <span class="absolute top-0 left-1/2 -translate-x-1/2 text-lg sm:text-xl md:text-2xl opacity-60 steam">♨️</span>
+                <span class="absolute top-0 left-1/2 -translate-x-1/2 text-base sm:text-lg md:text-xl opacity-40 steam" style="animation-delay: 0.5s;">♨️</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-2">
+                <span class="text-gradient01">بهشت عاشقان</span>
+            </h1>
+            <h2 class="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold hero-text mb-3 sm:mb-4">قهوه</h2>
+            <p class="text-xs sm:text-sm md:text-base text-white/80 mb-4 sm:mb-5 max-w-xl mx-auto leading-relaxed">
+                بهترین نوشیدنی‌های دست‌ساز با بهترین دانه‌ها را کشف کنید
+            </p>
+            <div id="hero-buttons" class="overflow-x-auto pb-4 scrollbar-hide">
+                <div class="flex gap-2 sm:gap-3 md:gap-4 justify-center min-w-max px-2 sm:px-4">
+                    <a href="cold-bar.html" class="glass-btn px-3 sm:px-5 md:px-6 py-2 sm:py-3 rounded-xl text-xs sm:text-sm md:text-base text-white font-semibold flex items-center justify-center gap-1 sm:gap-2 whitespace-nowrap">
+                        <span>🥤</span>
+                        <span class="hidden sm:inline">نوشیدنی سرد</span>
+                        <span class="sm:hidden">سرد</span>
+                    </a>
+                    <a href="hot-bar.html" class="glass-btn px-3 sm:px-5 md:px-6 py-2 sm:py-3 rounded-xl text-xs sm:text-sm md:text-base text-white font-semibold flex items-center justify-center gap-1 sm:gap-2 whitespace-nowrap">
+                        <span>☕</span>
+                        <span class="hidden sm:inline">نوشیدنی گرم</span>
+                        <span class="sm:hidden">گرم</span>
+                    </a>
+                    <a href="desserts.html" class="glass-btn px-3 sm:px-5 md:px-6 py-2 sm:py-3 rounded-xl text-xs sm:text-sm md:text-base text-white font-semibold flex items-center justify-center gap-1 sm:gap-2 whitespace-nowrap">
+                        <span>🍰</span>
+                        <span class="hidden sm:inline">دسر</span>
+                        <span class="sm:hidden">شیرینی</span>
+                    </a>
+                    <a href="food.html" class="glass-btn px-3 sm:px-5 md:px-6 py-2 sm:py-3 rounded-xl text-xs sm:text-sm md:text-base text-white font-semibold flex items-center justify-center gap-1 sm:gap-2 whitespace-nowrap">
+                        <span>🥐</span>
+                        <span class="hidden sm:inline">غذا</span>
+                        <span class="sm:hidden">خوردنی</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-0 left-0 right-0 h-24 sm:h-32 bg-gradient-to-t from-[var(--bg-primary)] to-transparent pointer-events-none"></div>
+    </section>
+
+     <main class="container-4 pt-8 sm:pt-12 md:pt-16 pb-12 sm:pb-16 relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8 max-w-7xl mx-auto">
+            <a href="cold-bar.html" class="glass-card rounded-3xl overflow-hidden group">
+                <div class="h-40 sm:h-48 md:h-60 lg:h-64 bg-gradient-to-br from-cyan-500/30 to-blue-600/30 flex items-center justify-center relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                    <span class="text-6xl sm:text-7xl md:text-8xl group-hover:scale-125 transition-transform duration-500 relative z-10">🥤</span>
+                    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/60 text-sm">طراوت‌بخش</div>
+                </div>
+                <div class="p-4 sm:p-6 md:p-8">
+                    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-gradient mb-2 sm:mb-3">نوشیدنی سرد</h3>
+                    <p class="text-[var(--text-secondary)] text-sm sm:text-base md:text-lg mb-3 sm:mb-4">لاته یخی تا اسموتی میوه</p>
+                    <span class="inline-flex items-center gap-2 text-coffee-400 text-sm sm:text-base font-semibold group-hover:gap-4 transition-all">
+                        ← کاوش
+                    </span>
+                </div>
+            </a>
+
+            <a href="hot-bar.html" class="glass-card rounded-3xl overflow-hidden group">
+                <div class="h-40 sm:h-48 md:h-60 lg:h-64 bg-gradient-to-br from-orange-500/30 to-amber-600/30 flex items-center justify-center relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                    <span class="text-6xl sm:text-7xl md:text-8xl group-hover:scale-125 transition-transform duration-500 relative z-10">☕</span>
+                    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/60 text-xs sm:text-sm">گرم و دنج</div>
+                </div>
+                <div class="p-4 sm:p-6 md:p-8">
+                    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-gradient mb-2 sm:mb-3">نوشیدنی گرم</h3>
+                    <p class="text-[var(--text-secondary)] text-sm sm:text-base md:text-lg mb-3 sm:mb-4">گرما در هر جرعه! اسپرسو، کاپوچینو و بیشتر</p>
+                    <span class="inline-flex items-center gap-2 text-coffee-400 text-sm sm:text-base font-semibold group-hover:gap-4 transition-all">
+                        ← کاوش
+                    </span>
+                </div>
+            </a>
+
+            <a href="desserts.html" class="glass-card rounded-3xl overflow-hidden group">
+                <div class="h-40 sm:h-48 md:h-60 lg:h-64 bg-gradient-to-br from-pink-500/30 to-rose-600/30 flex items-center justify-center relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                    <span class="text-6xl sm:text-7xl md:text-8xl group-hover:scale-125 transition-transform duration-500 relative z-10">🍰</span>
+                    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/60 text-xs sm:text-sm">شیرینی‌جات</div>
+                </div>
+                <div class="p-4 sm:p-6 md:p-8">
+                    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-gradient mb-2 sm:mb-3">دسر</h3>
+                    <p class="text-[var(--text-secondary)] text-sm sm:text-base md:text-lg mb-3 sm:mb-4">کیک‌های خوشمزه، شیرینی‌ها و دسرهای لذیذ</p>
+                    <span class="inline-flex items-center gap-2 text-coffee-400 text-sm sm:text-base font-semibold group-hover:gap-4 transition-all">
+                        ← کاوش
+                    </span>
+                </div>
+            </a>
+
+            <a href="food.html" class="glass-card rounded-3xl overflow-hidden group">
+                <div class="h-40 sm:h-48 md:h-60 lg:h-64 bg-gradient-to-br from-green-500/30 to-emerald-600/30 flex items-center justify-center relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                    <span class="text-6xl sm:text-7xl md:text-8xl group-hover:scale-125 transition-transform duration-500 relative z-10">🥐</span>
+                    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/60 text-xs sm:text-sm">غذای سبک</div>
+                </div>
+                <div class="p-4 sm:p-6 md:p-8">
+                    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-gradient mb-2 sm:mb-3">غذا</h3>
+                    <p class="text-[var(--text-secondary)] text-sm sm:text-base md:text-lg mb-3 sm:mb-4">ساندویچ‌های تازه، شیرینی‌ها و گزینه‌های پر پروتئین</p>
+                    <span class="inline-flex items-center gap-2 text-coffee-400 text-sm sm:text-base font-semibold group-hover:gap-4 transition-all">
+                        ← کاوش
+                    </span>
+                </div>
+            </a>
+        </div>
+
+        <div class="glass rounded-3xl mt-12 sm:mt-16 p-6 sm:p-8 md:p-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 text-center">
+                <div>
+                    <div class="text-4xl sm:text-5xl mb-3 sm:mb-4">🎯</div>
+                    <h3 class="text-lg sm:text-xl font-bold text-gradient mb-2">کیفیت عالی</h3>
+                    <p class="text-sm sm:text-base text-[var(--text-secondary)]">دانه‌های انتخابی از بهترین برشتگری‌های جهان</p>
+                </div>
+                <div>
+                    <div class="text-4xl sm:text-5xl mb-3 sm:mb-4">💚</div>
+                    <h3 class="text-lg sm:text-xl font-bold text-gradient mb-2">با عشق ساخته شده</h3>
+                    <p class="text-sm sm:text-base text-[var(--text-secondary)]">هر نوشیدنی با علاقه توسط باریستاهای ماهر</p>
+                </div>
+                <div>
+                    <div class="text-4xl sm:text-5xl mb-3 sm:mb-4">⚡</div>
+                    <h3 class="text-lg sm:text-xl font-bold text-gradient mb-2">سرویس سریع</h3>
+                    <p class="text-sm sm:text-base text-[var(--text-secondary)]">تهیه سریع بدون کاهش کیفیت</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="glass mt-12 py-8 sm:py-12">
+        <div class="container mx-auto px-3 sm:px-4 text-center">
+            <div class="text-3xl sm:text-4xl mb-3 sm:mb-4">☕</div>
+            <h3 class="text-xl sm:text-2xl font-bold text-gradient mb-2">بهشت عاشقان قهوه</h3>
+            <p class="text-sm sm:text-base text-[var(--text-secondary)] mb-3 sm:mb-4">ساخته شده با ❤️ برای علاقه‌مندان به قهوه</p>
+            <p class="text-xs sm:text-sm text-[var(--text-secondary)]/60">© 1404 منوی کافه. تمامی حقوق محفوظ است.</p>
+        </div>
+    </footer>
+
+    <script src="js/theme.js"></script>
+    <script src="js/notes.js"></script>
+    <script>
+        Theme.init();
+        document.getElementById('notes-count').textContent = Notes.getCount();
+    </script>
+</body>
+</html>

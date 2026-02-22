@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منوی کافه - سبد خرید</title>
+    <link rel="stylesheet" href="font/Vazirmatn-Variable-font-face.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        coffee: {
+                            50: '#FDF8F6',
+                            100: '#F2E8E5',
+                            200: '#EAD7D1',
+                            300: '#E0C1B8',
+                            400: '#D4A494',
+                            500: '#BF8A6E',
+                            600: '#A56C4F',
+                            700: '#8A4F38',
+                            800: '#6D3A2A',
+                            900: '#4A231A',
+                            950: '#2A120C',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        [data-theme="light"] .nav-blur {
+            background: rgba(245, 232, 216, 0.85);
+            border-bottom: 1px solid rgba(138, 79, 56, 0.2);
+        }
+
+        [data-theme="light"] body {
+            --bg-primary: #F5E8D8;
+            --bg-secondary: #FFF8F0;
+            --text-primary: #4A231A;
+            --text-secondary: #6D3A2A;
+            --glass-bg: rgba(255, 248, 240, 0.5);
+            --glass-border: rgba(138, 79, 56, 0.3);
+        }
+
+        [data-theme="dark"] body {
+            --bg-primary: #1A0F0A;
+            --bg-secondary: #2A120C;
+            --text-primary: #F5E8D8;
+            --text-secondary: #EAD7D1;
+            --glass-bg: rgba(74, 35, 26, 0.6);
+            --glass-border: rgba(138, 79, 56, 0.4);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.5s ease, color 0.5s ease;
+            font-family: 'Vazirmatn', 'Tahoma', 'Arial', sans-serif;
+        }
+
+        .hero-cart {
+            background: linear-gradient(135deg, #4A231A 0%, #6D3A2A 50%, #8A4F38 100%);
+            background-attachment: fixed;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            min-height: 40vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-cart::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(191, 138, 110, 0.2) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            transition: all 0.5s ease;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            transition: all 0.4s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .glass-btn {
+            background: rgba(161, 108, 79, 0.3);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(161, 108, 79, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .glass-btn:hover {
+            background: rgba(161, 108, 79, 0.5);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        [data-theme="dark"] .text-gradient {
+            background: linear-gradient(135deg, #FFD9B8 0%, #F5E8D8 50%, #EAD7D1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        [data-theme="light"] .text-gradient {
+            background: linear-gradient(135deg, #5D3A1A 0%, #8A4F38 50%, #6D3A2A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        [data-theme="light"] .hero-text {
+            color: #4A231A;
+            text-shadow: 0 2px 10px rgba(74, 35, 26, 0.2);
+        }
+
+        [data-theme="dark"] .hero-text {
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #ffffff;
+        }
+
+        [data-theme="light"] .nav-link:hover {
+            color: #4A231A;
+        }
+
+        .nav-blur {
+            background: rgba(26, 15, 10, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(138, 79, 56, 0.3);
+            z-index: 1000;
+        }
+
+        [data-theme="light"] .nav-blur {
+            background: rgba(245, 232, 216, 0.8);
+            border-bottom: 1px solid rgba(138, 79, 56, 0.2);
+        }
+
+        .theme-toggle {
+            background: rgba(161, 108, 79, 0.3);
+            border: 1px solid rgba(161, 108, 79, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(161, 108, 79, 0.5);
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        .cart-item {
+            transition: all 0.3s ease;
+        }
+
+        .cart-item:hover {
+            background: rgba(161, 108, 79, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-blur fixed w-full z-50 top-0">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <a href="index.html" class="nav-link flex items-center gap-2">
+                    <span>→</span>
+                    <span class="hidden sm:inline">بازگشت به خانه</span>
+                </a>
+                <h1 class="text-xl md:text-2xl font-bold text-gradient">🛒 سبد خرید</h1>
+            </div>
+            <div class="flex items-center gap-4">
+                <button id="theme-toggle" onclick="Theme.toggle()" class="theme-toggle w-10 h-10 rounded-full flex items-center justify-center text-xl cursor-pointer" aria-label="تغییر پوسته">
+                    🌙
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-cart min-h-[40vh] relative overflow-hidden">
+        <div class="relative z-10 w-full max-w-4xl mx-auto px-4 text-center pt-12 sm:pt-14 md:pt-16">
+            <div class="relative inline-block mb-3 sm:mb-4">
+                <span class="text-5xl sm:text-6xl md:text-7xl block animate-float">🛒</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold hero-text mb-2">سبد خرید شما</h1>
+            <p class="text-sm sm:text-base md:text-lg hero-text/80">گزینه‌های خوشمزه خود را بازبینی کنید</p>
+        </div>
+    </section>
+
+    <main class="container mx-auto px-4 pt-8 sm:pt-12 md:pt-16 pb-12">
+        <div id="cart-content" class="max-w-4xl mx-auto">
+        </div>
+    </main>
+
+    <footer class="glass mt-12 py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-[var(--text-secondary)]">© 2025 منوی کافه. ساخته‌شده با ❤️ برای عاشقان قهوه</p>
+        </div>
+    </footer>
+
+    <script src="js/theme.js"></script>
+    <script src="js/menu-data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        Theme.init();
+        renderCart();
+    </script>
+</body>
+</html>
